@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org",
   "app": {
     "name": "my-service-api",
     "version": "1.4.2",
