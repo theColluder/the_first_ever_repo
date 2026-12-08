@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org",
+  "app": {
+    "name": "my-service-api",
+    "version": "1.4.2",
+    "environment": "staging",
+    "debug": true,
+    "port": 8080,
+    "timezone": "UTC"
+  },
+  "database": {
+    "primary": {
+      "driver": "postgresql",
+      "host": "db-primary.internal.local",
+      "port": 5432,
+      "name": "app_data_prod",
+      "ssl_mode": "require",
+      "pool": {
+        "min_connections": 2,
+        "max_connections": 20,
+        "idle_timeout_ms": 30000
+      }
+    },
+    "cache": {
+      "driver": "redis",
+      "url": "redis://cache.internal.local:6379/0",
+      "ttl_seconds": 3600
+    }
+  },
+  "integrations": {
+    "payment_gateway": {
+      "provider": "stripe_mock",
+      "base_url": "https://example-pay.com",
+      "timeout_ms": 5000,
+      "retry_attempts": 3,
+      "api_key_env": "PAYMENT_API_SECRET"
+    },
+    "notifications": {
+      "email_enabled": true,
+      "sms_enabled": false,
+      "sender_address": "no-reply@example.com"
+    }
+  },
+  "security": {
+    "cors_allowed_origins": [
+      "https://example.com",
+      "http://localhost:3000"
+    ],
+    "rate_limit": {
+      "window_minutes": 15,
+      "max_requests": 100
+    },
+    "jwt_expiration_hours": 24
+  },
+  "feature_flags": {
+    "enable_beta_dashboard": true,
+    "use_new_search_algorithm": false,
+    "maintenance_mode": false
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "outputs": ["stdout", "/var/log/app/service.log"]
+  }
+}
