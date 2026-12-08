@@ -2,22 +2,6 @@
 
 > **A sandbox repository built to test Git workflows, CI/CD pipelines, and GitHub Markdown rendering.**
 
-[![Build Status](https://shields.io)](https://github.com)
-[![License: MIT](https://shields.io)](https://opensource.org)
-[![PRs Welcome](https://shields.io)](http://makeapullrequest.com)
-[![Made with Love](https://shields.io)](https://github.com)
-
----
-
-## 📖 Table of Contents
-* [About the Project](#about-the-project)
-* [Features & Markdown Showcase](#features--markdown-showcase)
-* [Getting Started](#getting-started)
-* [Architecture Diagram](#architecture-diagram)
-* [Roadmap](#roadmap)
-* [Contributing](#contributing)
-* [License](#license)
-
 ---
 
 ## 💡 About the Project
